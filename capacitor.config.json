@@ -1,0 +1,8 @@
+{
+  "appId": "ir.cafechi.game",
+  "appName": "کافه‌چی",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

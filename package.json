@@ -1,0 +1,9 @@
+{
+  "name": "cafechi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cafechi Persian cafe management game",
+  "scripts": {
+    "start": "npx http-server . -p 4173"
+  }
+}

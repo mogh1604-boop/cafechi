@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#201713">
+<title>کافه‌چی | قصه یک کافه ایرانی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root {
+ --bg:#211713;--panel:#33251f;--panel2:#45332a;--cream:#f8e9d0;
+ --muted:#c8ad91;--gold:#f4bd67;--orange:#d98248;--green:#8caa78;
+ --red:#d97562;--shadow:0 12px 35px #100a0870;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:'Vazirmatn',Tahoma,sans-serif;min-height:100dvh;overflow-x:hidden}
+button{font:inherit;border:0;cursor:pointer;color:inherit}
+.app{max-width:520px;margin:auto;min-height:100dvh;background:linear-gradient(160deg,#39271f,#201713 60%);position:relative;padding-bottom:94px;overflow:hidden}
+.topbar{padding:calc(env(safe-area-inset-top) + 13px) 17px 12px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#f4bd67,#b86d3e);display:grid;place-items:center;font-size:25px;box-shadow:0 5px 18px #d9824840}
+.brand h1{font-size:19px;margin:0;font-weight:900;letter-spacing:-.5px}
+.brand small{display:block;color:var(--muted);font-size:10px;margin-top:-2px}
+.level{background:#ffffff12;border:1px solid #ffffff12;border-radius:13px;padding:7px 11px;font-size:11px;color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 15px 14px}
+.stat{background:#ffffff0c;border:1px solid #ffffff10;border-radius:15px;padding:9px 10px;display:flex;align-items:center;gap:8px}
+.stat .ico{font-size:21px}.stat b{font-size:14px;display:block;line-height:1.4}.stat small{font-size:9px;color:var(--muted)}
+.scene{margin:0 12px;border:1px solid #ffffff18;border-radius:23px;overflow:hidden;box-shadow:var(--shadow);background:#bd8053;position:relative}
+.scene-head{height:46px;background:#593a2b;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:5px solid #8a5839}
+.sign{background:#f1d7ad;color:#633c29;padding:4px 22px;border-radius:5px;font-weight:900;font-size:15px;box-shadow:0 3px 0 #a26b44}
+.lights{position:absolute;left:16px;right:16px;top:5px;display:flex;justify-content:space-between;pointer-events:none}
+.lights i{width:7px;height:7px;border-radius:50%;background:#ffe6a4;box-shadow:0 0 12px #ffdc86}
+.room{height:295px;position:relative;overflow:hidden;background:linear-gradient(#dca979 0 67%,#9b6548 67%);transition:background .3s}
+.wall-pattern{position:absolute;inset:0;opacity:.13;background-image:radial-gradient(#70472f 1px,transparent 1px);background-size:17px 17px}
+.window{position:absolute;top:25px;left:17px;width:91px;height:112px;border:7px solid #754a35;border-radius:8px;background:linear-gradient(135deg,#b4d1bd,#e9d7a4);box-shadow:inset 0 0 0 3px #f3d5a7}
+.window:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:5px;background:#754a35}
+.window:after{content:"";position:absolute;left:0;right:0;top:48%;height:5px;background:#754a35}
+.plant{position:absolute;left:31px;top:126px;font-size:31px;filter:drop-shadow(0 3px 2px #55351c)}
+.shelf{position:absolute;right:18px;top:32px;width:112px;height:9px;background:#71452e;border-radius:4px;box-shadow:0 42px #71452e}
+.jar{position:absolute;right:28px;top:4px;font-size:25px;filter:drop-shadow(0 3px 2px #744)}
+.jar.two{right:72px;top:5px}
+.menu-board{position:absolute;right:29px;top:93px;width:95px;background:#4b3025;border:5px solid #a66e43;border-radius:7px;padding:6px;text-align:center;font-size:9px;color:#f8d9a7;line-height:2}
+.counter{position:absolute;bottom:0;left:0;right:0;height:81px;background:linear-gradient(#b7794d,#74472f);border-top:9px solid #e0ad75;box-shadow:0 -5px 15px #633c2a35}
+.counter:after{content:"";position:absolute;inset:10px 0 0;background:repeating-linear-gradient(90deg,transparent 0 48px,#5c382a40 49px 51px)}
+.machine{position:absolute;bottom:68px;right:24px;width:82px;height:86px;border-radius:12px 12px 5px 5px;background:linear-gradient(90deg,#d5d0c4,#fff4df,#b7a99a);border-bottom:8px solid #64564d;z-index:2;box-shadow:0 5px 10px #54301f55}
+.machine:before{content:"";position:absolute;top:9px;left:10px;right:10px;height:24px;border-radius:5px;background:#3b302b;box-shadow:inset 0 0 0 3px #79685b}
+.machine:after{content:"";position:absolute;bottom:13px;left:30px;width:19px;height:21px;border-radius:0 0 8px 8px;border:4px solid #6d5547;border-top:0}
+.machine span{position:absolute;top:13px;left:17px;width:7px;height:7px;background:#df9860;border-radius:50%;z-index:2}
+.cup{position:absolute;bottom:80px;right:119px;font-size:36px;z-index:3}
+.customer{position:absolute;bottom:65px;left:50%;transform:translateX(-50%);width:112px;height:151px;z-index:4;transition:all .45s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 7px 4px #50301d35)}
+.customer.hidden{opacity:0;transform:translate(160px,25px) scale(.65)}
+.customer .head{position:absolute;top:0;left:30px;width:53px;height:58px;border-radius:45% 45% 48% 48%;background:#e9b88d;border:3px solid #754d38}
+.customer .hair{position:absolute;top:-4px;left:29px;width:55px;height:25px;border-radius:50% 50% 15% 15%;background:#493026}
+.customer .eyes{position:absolute;top:25px;left:44px;font-size:13px;color:#493026;letter-spacing:8px}
+.customer .body{position:absolute;bottom:0;left:13px;width:87px;height:93px;border-radius:34px 34px 9px 9px;background:#789078;border:3px solid #594434}
+.customer .body:after{content:"";position:absolute;top:20px;left:37px;width:13px;height:13px;border-radius:50%;background:#f1d7ad}
+.customer.alt .body{background:#bd765d}.customer.alt .hair{background:#302720}
+.order-bubble{position:absolute;top:8px;left:calc(50% + 44px);background:#fff2d8;color:#533728;border-radius:15px 15px 15px 4px;padding:6px 10px;font-size:11px;font-weight:800;z-index:6;box-shadow:0 4px 12px #59351e35;white-space:nowrap}
+.order-bubble:after{content:"";position:absolute;bottom:-5px;left:8px;border-width:6px 6px 0 0;border-style:solid;border-color:#fff2d8 transparent transparent}
+.order-bubble.hide{display:none}
+.floor-stool{position:absolute;bottom:0;left:19%;font-size:43px;z-index:2}
+.status{margin:13px 15px 0;background:#ffffff0c;border:1px solid #ffffff10;border-radius:16px;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.status-text{font-size:11px;color:var(--muted);line-height:1.8}
+.status-text b{color:var(--cream);font-size:12px;display:block}
+.patience{width:74px;height:6px;background:#ffffff18;border-radius:10px;overflow:hidden;margin-top:5px}
+.patience span{display:block;height:100%;width:100%;background:var(--green);transition:width .3s}
+.action-area{padding:15px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.section-title b{font-size:14px}.section-title small{color:var(--muted);font-size:10px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.action{background:linear-gradient(145deg,#49352b,#35251f);border:1px solid #ffffff15;border-radius:17px;padding:12px 5px 10px;text-align:center;min-height:102px;position:relative;transition:transform .12s, border-color .2s}
+.action:active{transform:scale(.96)}
+.action:disabled{opacity:.4;filter:grayscale(.7)}
+.action .emoji{font-size:28px;display:block;margin-bottom:4px}
+.action b{font-size:11px;display:block}
+.action small{font-size:9px;color:var(--muted)}
+.action .cost{color:var(--gold)}
+.action.primary{background:linear-gradient(145deg,#d78c4e,#a85e38);border-color:#f3c17b}
+.action.primary small{color:#fff0d5}
+.toast{position:fixed;z-index:20;bottom:104px;left:50%;transform:translate(-50%,20px);background:#f4dfbf;color:#442b20;border-radius:13px;padding:10px 16px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow);white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);padding:9px 12px calc(env(safe-area-inset-bottom) + 9px);background:#251914ed;backdrop-filter:blur(18px);border-top:1px solid #ffffff17;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.navbtn{background:transparent;color:#b99d83;border-radius:12px;padding:6px 2px;font-size:9px}
+.navbtn span{display:block;font-size:20px;margin-bottom:2px}
+.navbtn.active{background:#ffffff10;color:var(--gold)}
+.overlay{position:fixed;inset:0;z-index:30;background:#130d0bd9;display:none;align-items:flex-end;justify-content:center;padding:12px}
+.overlay.show{display:flex}
+.sheet{width:min(520px,100%);background:#38271f;border:1px solid #ffffff20;border-radius:24px 24px 15px 15px;padding:20px;box-shadow:var(--shadow);max-height:82dvh;overflow:auto;animation:rise .25s ease}
+@keyframes rise{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.sheet-head h2{font-size:17px;margin:0}
+.close{width:32px;height:32px;border-radius:10px;background:#ffffff12;font-size:19px}
+.shopitem{display:flex;align-items:center;gap:12px;background:#ffffff0b;border:1px solid #ffffff12;border-radius:15px;padding:11px;margin:8px 0}
+.shopitem .big{font-size:28px}.shopitem .info{flex:1}.shopitem b{font-size:12px}.shopitem small{display:block;color:var(--muted);font-size:10px}
+.buy{background:#d68b4c;color:#2c1c14;border-radius:10px;padding:8px 12px;font-size:11px;font-weight:900}
+.buy:disabled{opacity:.4}
+.pop{animation:pop .35s ease}@keyframes pop{50%{transform:scale(1.08)}}
+@media(min-width:520px){.app{box-shadow:0 0 70px #0008}.bottom-nav{border-radius:18px 18px 0 0}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="topbar">
+  <div class="brand"><div class="logo">☕</div><div><h1>کافه‌چی</h1><small>قصه‌ی یک کافه ایرانی</small></div></div>
+  <div class="level">⭐ سطح <b id="level">۱</b></div>
+ </header>
+ <section class="stats">
+  <div class="stat"><span class="ico">🪙</span><div><b id="money">۱۲۰</b><small>سکه‌های من</small></div></div>
+  <div class="stat"><span class="ico">❤️</span><div><b id="rep">۵۰</b><small>اعتبار کافه</small></div></div>
+  <div class="stat"><span class="ico">☕</span><div><b id="served">۰</b><small>مشتری راضی</small></div></div>
+ </section>
+ <main>
+  <section class="scene">
+   <div class="scene-head"><div class="lights"><i></i><i></i><i></i><i></i><i></i></div><div class="sign">کافه‌ی دنج من</div></div>
+   <div class="room">
+    <div class="wall-pattern"></div><div class="window"></div><div class="plant">🪴</div>
+    <div class="shelf"></div><div class="jar">🫙</div><div class="jar two">🫖</div>
+    <div class="menu-board">منوی امروز<br>اسپرسو ۳۰<br>چای ایرانی ۲۰<br>لاته ۴۰</div>
+    <div class="floor-stool">🪑</div>
+    <div class="machine"><span></span></div><div class="cup">☕</div>
+    <div class="customer" id="customer">
+     <div class="head"></div><div class="hair"></div><div class="eyes">● ●</div><div class="body"></div>
+    </div>
+    <div class="order-bubble" id="bubble">☕ یک اسپرسو لطفاً!</div>
+    <div class="counter"></div>
+   </div>
+  </section>
+  <div class="status">
+   <div class="status-text"><b id="customerName">یک مشتری منتظرته!</b><span id="statusText">سفارش را آماده کن و تحویل بده.</span></div>
+   <div><div style="font-size:9px;color:var(--muted)">حوصله مشتری</div><div class="patience"><span id="patience"></span></div></div>
+  </div>
+  <section class="action-area">
+   <div class="section-title"><b>🎯 سفارش فعلی</b><small id="orderLabel">اسپرسو · ۳۰ سکه</small></div>
+   <div class="actions">
+    <button class="action" id="prepare" onclick="prepareDrink()"><span class="emoji">⚙️</span><b>آماده‌سازی</b><small>قهوه را درست کن</small></button>
+    <button class="action primary" id="serve" onclick="serveDrink()" disabled><span class="emoji">🫴</span><b>تحویل سفارش</b><small>دریافت پول</small></button>
+    <button class="action" onclick="openShop()"><span class="emoji">🛍️</span><b>ارتقای کافه</b><small>تجهیزات و دکور</small></button>
+   </div>
+  </section>
+ </main>
+ <nav class="bottom-nav">
+  <button class="navbtn active" onclick="setTab(this,'home')"><span>🏠</span>کافه من</button>
+  <button class="navbtn" onclick="openMenu('menu')"><span>📜</span>منو</button>
+  <button class="navbtn" onclick="openShop()"><span>🛒</span>فروشگاه</button>
+  <button class="navbtn" onclick="openMenu('profile')"><span>👤</span>پیشرفت</button>
+ </nav>
+</div>
+<div class="toast" id="toast"></div>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeSheet()">
+ <div class="sheet"><div class="sheet-head"><h2 id="sheetTitle">فروشگاه کافه</h2><button class="close" onclick="closeSheet()">×</button></div><div id="sheetBody"></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fa=n=>Math.floor(n).toLocaleString('fa-IR');
+const saveKey='cafechi_save_v1';
+let game={money:120,rep:50,served:0,level:1,machine:0,decor:0,prepared:false,waiting:true,patience:100,order:0};
+const orders=[
+ {name:'اسپرسو',emoji:'☕',price:30,recipe:'یک شات قهوه غلیظ'},
+ {name:'چای ایرانی',emoji:'🫖',price:20,recipe:'چای تازه‌دم و خوش‌عطر'},
+ {name:'لاته',emoji:'🥛',price:40,recipe:'قهوه با شیر گرم'},
+ {name:'آیس‌کافی',emoji:'🧋',price:45,recipe:'قهوه خنک با یخ'}
+];
+const names=['آرمان','نیلوفر','پارسا','رها','سامان','هستی','کیان','ترانه','مانی','باران'];
+let timer=null,toastTimer=null;
+function persist(){try{localStorage.setItem(saveKey,JSON.stringify(game))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(saveKey));if(s)game={...game,...s}}catch(e){}}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function update(){
+ $('money').textContent=fa(game.money);$('rep').textContent=fa(game.rep);$('served').textContent=fa(game.served);$('level').textContent=fa(game.level);
+ $('patience').style.width=game.patience+'%';
+ $('patience').style.background=game.patience<30?'var(--red)':'var(--green)';
+ $('prepare').disabled=!game.waiting||game.prepared;
+ $('serve').disabled=!game.waiting||!game.prepared;
+ $('orderLabel').textContent=game.waiting?orders[game.order].name+' · '+fa(orders[game.order].price)+' سکه':'در انتظار مشتری بعدی';
+ $('bubble').classList.toggle('hide',!game.waiting);
+ $('customer').classList.toggle('hidden',!game.waiting);
+ $('customerName').textContent=game.waiting?'مشتری '+names[game.served%names.length]+' منتظرته':'کافه آماده پذیرایی از مشتری بعدی است';
+ $('statusText').textContent=game.prepared?'عالیه! سفارش آماده تحویله.':game.waiting?'سفارش را آماده کن و تحویل بده.':'برای ادامه، مشتری بعدی را خبر کن.';
+ $('bubble').textContent=game.waiting?orders[game.order].emoji+' '+orders[game.order].recipe:'';
+ persist();
+}
+function prepareDrink(){
+ if(!game.waiting||game.prepared)return;
+ game.prepared=true;toast('✨ نوشیدنی با عشق آماده شد!');
+ $('prepare').classList.add('pop');setTimeout(()=>$('prepare').classList.remove('pop'),400);update();
+}
+function serveDrink(){
+ if(!game.waiting||!game.prepared)return;
+ const o=orders[game.order],bonus=Math.max(0,Math.floor(game.patience/25));
+ const earned=o.price+bonus+(game.machine*3);
+ game.money+=earned;game.rep=Math.min(100,game.rep+2);game.served++;
+ game.level=1+Math.floor(game.served/5);
+ game.waiting=false;game.prepared=false;update();
+ toast('🪙 '+fa(earned)+' سکه دریافت کردی!');
+ setTimeout(nextCustomer,1700);
+}
+function nextCustomer(){
+ game.waiting=true;game.patience=100;game.order=Math.floor(Math.random()*Math.min(orders.length,2+Math.floor(game.level/2)));
+ $('customer').classList.toggle('alt',game.served%2===1);
+ update();
+}
+function openShop(){
+ const items=[
+  {emoji:'⚙️',name:'دستگاه قهوه‌ساز بهتر',desc:'درآمد هر سفارش را بیشتر می‌کند',cost:100+game.machine*100,key:'machine'},
+  {emoji:'🪴',name:'گیاه و دکور تازه',desc:'اعتبار کافه را افزایش می‌دهد',cost:80+game.decor*90,key:'decor'},
+ ];
+ showSheet('ارتقای کافه',items.map(it=>`<div class="shopitem"><span class="big">${it.emoji}</span><div class="info"><b>${it.name}</b><small>${it.desc} · سطح ${fa(game[it.key])}</small></div><button class="buy" onclick="buy('${it.key}',${it.cost})">🪙 ${fa(it.cost)}</button></div>`).join('')+`<p style="font-size:10px;color:var(--muted);text-align:center">با هر ارتقا، کافه‌ات یک قدم به رؤیاهات نزدیک‌تر می‌شه.</p>`);
+}
+function buy(key,cost){
+ if(game.money<cost){toast('سکه کافی نداری!');return}
+ game.money-=cost;game[key]++;
+ if(key==='decor')game.rep=Math.min(100,game.rep+5);
+ update();toast('🎉 کافه‌ات ارتقا پیدا کرد!');openShop();
+}
+function openMenu(which){
+ if(which==='menu'){
+  showSheet('منوی کافه',orders.map(o=>`<div class="shopitem"><span class="big">${o.emoji}</span><div class="info"><b>${o.name}</b><small>${o.recipe}</small></div><b style="color:var(--gold)">${fa(o.price)} 🪙</b></div>`).join(''));
+ }else{
+  showSheet('داستان کافه تو',`<div style="text-align:center;font-size:50px">🏆</div><h3 style="text-align:center">صاحب یک کافه دوست‌داشتنی!</h3><div class="shopitem"><div class="info"><b>مشتری‌های پذیرایی‌شده</b></div><b>${fa(game.served)}</b></div><div class="shopitem"><div class="info"><b>سطح کافه</b></div><b>${fa(game.level)}</b></div><div class="shopitem"><div class="info"><b>اعتبار کافه</b></div><b>${fa(game.rep)} از ۱۰۰</b></div><button class="buy" style="width:100%;margin-top:12px" onclick="if(confirm('همه پیشرفت بازی پاک شود؟')){localStorage.removeItem(saveKey);location.reload()}">شروع دوباره بازی</button>`);
+ }
+}
+function showSheet(title,body){$('sheetTitle').textContent=title;$('sheetBody').innerHTML=body;$('overlay').classList.add('show')}
+function closeSheet(){$('overlay').classList.remove('show')}
+function setTab(el){document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));el.classList.add('active')}
+function patienceLoop(){
+ clearInterval(timer);timer=setInterval(()=>{
+  if(game.waiting&&!game.prepared){
+   game.patience=Math.max(0,game.patience-1);
+   if(game.patience===0){
+    game.waiting=false;game.rep=Math.max(0,game.rep-3);game.prepared=false;toast('😔 مشتری منتظر ماند و رفت!');
+    setTimeout(nextCustomer,1800);
+   }
+   update();
+  }
+ },1100);
+}
+load();update();patienceLoop();
+</script>
+</body>
+</html>
