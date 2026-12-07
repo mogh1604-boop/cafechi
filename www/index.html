@@ -96,6 +96,31 @@ button{font:inherit;border:0;cursor:pointer;color:inherit}
 .buy:disabled{opacity:.4}
 .pop{animation:pop .35s ease}@keyframes pop{50%{transform:scale(1.08)}}
 @media(min-width:520px){.app{box-shadow:0 0 70px #0008}.bottom-nav{border-radius:18px 18px 0 0}}
+
+/* CAFECHI V2 AUDIO UI */
+.audio-trigger{
+ background:linear-gradient(145deg,#765039,#39271f);
+ border:1px solid #e8b66a66;color:#ffe0ad;
+ border-radius:13px;padding:8px 12px;font-size:12px;
+ font-weight:800;box-shadow:0 4px 12px #0003;
+}
+.audio-trigger:active,.navbtn:active,.buy:active{transform:scale(.96)}
+.audio-row{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;padding:13px;margin:9px 0;
+ background:#ffffff0b;border:1px solid #ffffff16;border-radius:15px;
+}
+.audio-row b{font-size:12px}
+.audio-row small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.audio-toggle{
+ border:1px solid #ffffff25;border-radius:20px;padding:8px 13px;
+ background:#ffffff12;color:var(--cream);font-size:11px;font-weight:800;
+ min-width:75px;
+}
+.audio-toggle.on{background:#718c5c;color:white;border-color:#a9c48e}
+.audio-hint{color:var(--muted);font-size:10px;line-height:2;text-align:center;margin:14px 5px}
+.audio-row input[type=range]{width:100%;accent-color:#e5ad61;margin-top:12px}
+
 </style>
 </head>
 <body>
@@ -103,6 +128,7 @@ button{font:inherit;border:0;cursor:pointer;color:inherit}
  <header class="topbar">
   <div class="brand"><div class="logo">☕</div><div><h1>کافه‌چی</h1><small>قصه‌ی یک کافه ایرانی</small></div></div>
   <div class="level">⭐ سطح <b id="level">۱</b></div>
+  <button class="audio-trigger" onclick="openAudioSettings()">♫ صدا</button>
  </header>
  <section class="stats">
   <div class="stat"><span class="ico">🪙</span><div><b id="money">۱۲۰</b><small>سکه‌های من</small></div></div>
@@ -234,7 +260,219 @@ function patienceLoop(){
   }
  },1100);
 }
-load();update();patienceLoop();
+
+/* ===== CAFECHI V2: ORIGINAL AUDIO ENGINE ===== */
+const cafeAudio={music:true,sfx:true,voice:true,volume:22};
+let cafeAC=null,cafeMusicTimer=null,cafeAudioReady=false,cafeChord=0;
+let cafeGreetingDone=false;
+
+function loadCafeAudio(){
+ try{
+  const saved=JSON.parse(localStorage.getItem('cafechi_audio_v2')||'{}');
+  Object.assign(cafeAudio,saved);
+ }catch(e){}
+}
+function saveCafeAudio(){
+ try{localStorage.setItem('cafechi_audio_v2',JSON.stringify(cafeAudio))}catch(e){}
+}
+function initCafeAudio(){
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return false;
+ try{
+  if(!cafeAC)cafeAC=new AC();
+  if(cafeAC.state==='suspended')cafeAC.resume();
+  cafeAudioReady=true;
+  if(cafeAudio.music)startCafeMusic();
+  if(!cafeGreetingDone){
+   cafeGreetingDone=true;
+   setTimeout(()=>sayCafe('به کافه‌چی خوش آمدی! آماده‌ای کافه‌ات را بسازی؟'),700);
+  }
+  return true;
+ }catch(e){return false}
+}
+function cafeTone(freq,duration=.15,type='sine',vol=.035,delay=0){
+ if(!cafeAC||!cafeAudio.sfx)return;
+ const t=cafeAC.currentTime+delay;
+ const osc=cafeAC.createOscillator(),gain=cafeAC.createGain();
+ osc.type=type;osc.frequency.setValueAtTime(freq,t);
+ gain.gain.setValueAtTime(.0001,t);
+ gain.gain.exponentialRampToValueAtTime(Math.max(.001,vol*cafeAudio.volume/22),t+.025);
+ gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
+ osc.connect(gain);gain.connect(cafeAC.destination);
+ osc.start(t);osc.stop(t+duration+.03);
+}
+function cafeNoise(duration=.4,vol=.035,cutoff=1500){
+ if(!cafeAC||!cafeAudio.sfx)return;
+ const size=Math.floor(cafeAC.sampleRate*duration);
+ const buffer=cafeAC.createBuffer(1,size,cafeAC.sampleRate);
+ const data=buffer.getChannelData(0);
+ for(let i=0;i<size;i++)data[i]=(Math.random()*2-1)*(1-i/size);
+ const source=cafeAC.createBufferSource(),filter=cafeAC.createBiquadFilter();
+ const gain=cafeAC.createGain();
+ source.buffer=buffer;filter.type='lowpass';filter.frequency.value=cutoff;
+ gain.gain.value=vol*cafeAudio.volume/22;
+ source.connect(filter);filter.connect(gain);gain.connect(cafeAC.destination);
+ source.start();
+}
+function cafeSfx(name){
+ if(!cafeAudioReady||!cafeAudio.sfx)return;
+ if(name==='tap')cafeTone(650,.055,'sine',.018);
+ if(name==='espresso'){
+  cafeNoise(.7,.05,1700);
+  cafeTone(185,.35,'triangle',.04,.2);
+  cafeTone(430,.13,'sine',.025,.58);
+ }
+ if(name==='serve'){
+  cafeTone(660,.13,'sine',.05);
+  cafeTone(880,.18,'sine',.045,.13);
+  cafeTone(1175,.25,'sine',.035,.27);
+ }
+ if(name==='cash'){
+  cafeTone(880,.09,'triangle',.035);
+  cafeTone(1175,.16,'sine',.04,.1);
+ }
+ if(name==='upgrade'){
+  [392,494,587,784].forEach((n,i)=>cafeTone(n,.22,'sine',.04,i*.12));
+ }
+ if(name==='leave'){
+  cafeTone(260,.3,'triangle',.035);
+  cafeTone(185,.4,'sine',.025,.16);
+ }
+}
+const cafeChords=[
+ [220,261.63,329.63],
+ [196,246.94,293.66],
+ [174.61,220,261.63],
+ [196,246.94,293.66]
+];
+function cafePlayChord(){
+ if(!cafeAC||!cafeAudio.music)return;
+ const notes=cafeChords[cafeChord++%cafeChords.length];
+ const now=cafeAC.currentTime;
+ notes.forEach((freq,i)=>{
+  const osc=cafeAC.createOscillator(),gain=cafeAC.createGain();
+  const filter=cafeAC.createBiquadFilter();
+  osc.type='sine';osc.frequency.value=freq;
+  filter.type='lowpass';filter.frequency.value=750;
+  gain.gain.setValueAtTime(.0001,now);
+  gain.gain.linearRampToValueAtTime(.008*cafeAudio.volume/22,now+1.4);
+  gain.gain.setValueAtTime(.008*cafeAudio.volume/22,now+4.4);
+  gain.gain.linearRampToValueAtTime(.0001,now+6.3);
+  osc.connect(filter);filter.connect(gain);gain.connect(cafeAC.destination);
+  osc.start(now);osc.stop(now+6.4);
+ });
+}
+function startCafeMusic(){
+ if(!cafeAC||!cafeAudio.music)return;
+ stopCafeMusic();cafePlayChord();
+ cafeMusicTimer=setInterval(cafePlayChord,6300);
+}
+function stopCafeMusic(){
+ if(cafeMusicTimer)clearInterval(cafeMusicTimer);
+ cafeMusicTimer=null;
+}
+function sayCafe(message){
+ if(!cafeAudio.voice||!('speechSynthesis' in window))return;
+ try{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(message);
+  u.lang='fa-IR';u.rate=.9;u.pitch=1;u.volume=1;
+  const voices=speechSynthesis.getVoices();
+  const faVoice=voices.find(v=>v.lang.toLowerCase().startsWith('fa'));
+  if(faVoice)u.voice=faVoice;
+  speechSynthesis.speak(u);
+ }catch(e){}
+}
+function openAudioSettings(){
+ const body=`
+ <div class="audio-row">
+  <div><b>🎼 موسیقی کافه</b><small>ملودی آرام پس‌زمینه</small></div>
+  <button class="audio-toggle ${cafeAudio.music?'on':''}" onclick="toggleCafeAudio('music')">${cafeAudio.music?'روشن':'خاموش'}</button>
+ </div>
+ <div class="audio-row">
+  <div><b>☕ افکت‌های صوتی</b><small>آماده‌سازی، تحویل و دریافت سکه</small></div>
+  <button class="audio-toggle ${cafeAudio.sfx?'on':''}" onclick="toggleCafeAudio('sfx')">${cafeAudio.sfx?'روشن':'خاموش'}</button>
+ </div>
+ <div class="audio-row">
+  <div><b>🗣️ گوینده فارسی</b><small>خوشامدگویی و راهنمای بازی</small></div>
+  <button class="audio-toggle ${cafeAudio.voice?'on':''}" onclick="toggleCafeAudio('voice')">${cafeAudio.voice?'روشن':'خاموش'}</button>
+ </div>
+ <div class="audio-row" style="display:block">
+  <b>🎚️ بلندی صدا</b>
+  <input type="range" min="0" max="40" value="${cafeAudio.volume}"
+   oninput="setCafeVolume(this.value)">
+  <small id="cafeVolumeLabel">${cafeAudio.volume}٪</small>
+ </div>
+ <button class="buy" style="width:100%;padding:13px;margin-top:8px"
+  onclick="initCafeAudio();cafeSfx('serve');sayCafe('سلام! به کافه‌چی خوش آمدی. من راهنمای کافه تو هستم.')">
+  🎧 آزمایش صدا و گوینده
+ </button>
+ <p class="audio-hint">برای پخش صدا، یک بار صفحه را لمس کن. پشتیبانی از صدای فارسی به موتور گفتار گوشی بستگی دارد.</p>`;
+ showSheet('تنظیمات صدا و گوینده',body);
+}
+function toggleCafeAudio(key){
+ cafeAudio[key]=!cafeAudio[key];saveCafeAudio();
+ if(key==='music'){
+  if(cafeAudio.music){initCafeAudio();startCafeMusic()}
+  else stopCafeMusic();
+ }
+ if(key==='voice'&&!cafeAudio.voice&&'speechSynthesis' in window)speechSynthesis.cancel();
+ openAudioSettings();
+}
+function setCafeVolume(value){
+ cafeAudio.volume=Number(value);saveCafeAudio();
+ const label=document.getElementById('cafeVolumeLabel');
+ if(label)label.textContent=value+'٪';
+ if(cafeAudio.music&&cafeAC)startCafeMusic();
+}
+
+/* Connect audio to the existing game without changing its save system */
+const cafeOriginalPrepare=prepareDrink;
+prepareDrink=function(){
+ initCafeAudio();
+ const wasPrepared=game.prepared;
+ cafeOriginalPrepare();
+ if(!wasPrepared&&game.prepared){
+  cafeSfx('espresso');
+  sayCafe('نوشیدنی آماده شد. حالا سفارش را به مشتری تحویل بده.');
+ }
+};
+
+const cafeOriginalServe=serveDrink;
+serveDrink=function(){
+ const oldServed=game.served;
+ initCafeAudio();
+ cafeOriginalServe();
+ if(game.served>oldServed){
+  cafeSfx('serve');setTimeout(()=>cafeSfx('cash'),180);
+  sayCafe('سفارش با موفقیت تحویل شد. آفرین!');
+ }
+};
+
+const cafeOriginalBuy=buy;
+buy=function(key,cost){
+ const oldLevel=game[key];
+ cafeOriginalBuy(key,cost);
+ if(game[key]>oldLevel){
+  cafeSfx('upgrade');sayCafe('تبریک! کافه‌ات ارتقا پیدا کرد.');
+ }
+};
+
+const cafeOriginalNext=nextCustomer;
+nextCustomer=function(){
+ cafeOriginalNext();
+ if(game.served>0)sayCafe('یک مشتری جدید وارد کافه شد. سفارش او را ببین.');
+};
+
+document.addEventListener('pointerdown',function(){
+ if(!cafeAudioReady)initCafeAudio();
+},{passive:true});
+
+document.addEventListener('click',function(e){
+ if(e.target.closest('button')&&cafeAudioReady)cafeSfx('tap');
+},{passive:true});
+
+loadCafeAudio();load();update();patienceLoop();
 </script>
 </body>
 </html>
